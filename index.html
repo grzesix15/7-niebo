@@ -1185,7 +1185,7 @@ function openHelp(keep){
   m.innerHTML=defs+`<div class="hmbox"><div class="hmhead"><b>Jak grać w 7 Niebo?</b><button class="hmclose" onclick="closeHelp()" title="Zamknij (Esc)">&#10005;</button></div><div class="hmtabs">${tabs.map((t,i)=>`<button class="${HTAB===i?'on':''}" onclick="helpTab(${i})">${t}</button>`).join('')}</div><div class="hmbody">${secs[HTAB]}</div></div>`;
 }
 addEventListener('keydown',e=>{if(e.key==='Escape')closeHelp()});
-const _rm=(new URLSearchParams(location.search).get('room')||'').replace(/\D/g,'').slice(0,4);if(_rm){LV=3;showLobby(_rm)}else showStart();
+const _rm=(new URLSearchParams(location.search).get('room')||'').replace(/\D/g,'').slice(0,4);let _lr=null;try{const d=JSON.parse(localStorage.getItem('sn_last_room')||'null');if(d&&d.room&&Date.now()-d.ts<65000)_lr=String(d.room).replace(/\D/g,'').slice(0,4);else clearGuestRoom()}catch(e){}let _hd=null;try{const h=JSON.parse(localStorage.getItem('sn_host_state')||'null');if(h&&h.room&&h.S&&Date.now()-h.ts<65000)_hd=h;else clearHostState()}catch(e){}if(_hd&&(!_rm||_rm===_hd.room)){netResumeHost(_hd)}else if(_rm){LV=3;showLobby(_rm)}else if(_lr&&_lr.length===4){LV=3;netJoin(_lr)}else showStart();
 
 let PENDING_LVL=null;
 function closeLvlNotice(){const el=document.getElementById('lvlNoticeOv');if(el)el.remove()}
