@@ -642,7 +642,7 @@ function netHost(){
     });
     netBindConn(c);
   });
-  NET.peer.on('error',e=>{if(NET.inGame)netLeave('Rywal opu\u015bci\u0142 sesj\u0119 online.');else{NET.status='B\u0142\u0105d po\u0142\u0105czenia: '+(e.type||e.message);showLobby()}});
+  NET.peer.on('error',e=>{if(NET.inGame)netLost();else{NET.status='B\u0142\u0105d po\u0142\u0105czenia: '+(e.type||e.message);showLobby()}});
 }
 function netJoin(code){
   code=(code||'').replace(/\D/g,'').slice(0,4);
@@ -656,7 +656,7 @@ function netJoin(code){
     c.on('open',()=>{NET.lobby=false;NET.inGame=true;NET.rematch=[false,false];LV=3;NET.status='Po\u0142\u0105czono!';S.level=3;netStartHb();netSend({t:'hello',nick:NICK})});
     netBindConn(c);
   });
-  NET.peer.on('error',e=>{if(NET.inGame)netLeave('Rywal opu\u015bci\u0142 sesj\u0119 online.');else{NET.status='Nie uda\u0142o si\u0119 po\u0142\u0105czy\u0107: '+(e.type||e.message);showLobby()}});
+  NET.peer.on('error',e=>{if(NET.inGame)netLost();else{NET.status='Nie uda\u0142o si\u0119 po\u0142\u0105czy\u0107: '+(e.type||e.message);showLobby()}});
 }
 function netOnData(m){
   if(!m||!m.t)return;
