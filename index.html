@@ -585,10 +585,10 @@ function netRecovered(){if(NET.rInt){clearInterval(NET.rInt);NET.rInt=null}NET.r
 function netShowReconn(){let b=document.getElementById('rcov');const s=Math.max(0,Math.ceil((NET.reconn-Date.now())/1000));if(!b){b=document.createElement('div');b.id='rcov';b.className='reconn';b.innerHTML='<div><b>Utracono po\u0142\u0105czenie</b><span id="rcmsg"></span><button onclick="netLeave(\'Opuszczono sesj\u0119 online.\')">Wyjd\u017a do menu</button></div>';document.body.appendChild(b)}const m=document.getElementById('rcmsg');if(m)m.textContent=(NET.role==='host'?'Oczekiwanie na powr\u00f3t rywala':'Pr\u00f3ba ponownego po\u0142\u0105czenia')+' ('+s+' s)\u2026'}
 function netLost(){
   if(!NET.inGame||NET.reconn)return;
-  clkCommit();NET.reconn=Date.now()+40000;netShowReconn();let tries=0;
+  clkCommit();NET.reconn=Date.now()+60000;netShowReconn();let tries=0;
   NET.rInt=setInterval(()=>{
     if(!NET.inGame||!NET.reconn){netStopTimers();return}
-    if(Date.now()>=NET.reconn){netLeave('Utracono po\u0142\u0105czenie (min\u0119\u0142o 40 s na powr\u00f3t).');return}
+    if(Date.now()>=NET.reconn){netLeave('Utracono po\u0142\u0105czenie (min\u0119\u0142o 60 s na powr\u00f3t).');return}
     netShowReconn();tries++;
     if(NET.peer&&NET.peer.disconnected)try{NET.peer.reconnect()}catch(e){}
     if(NET.role==='guest'&&tries%3===1&&NET.peer&&!NET.peer.destroyed){
@@ -1159,7 +1159,7 @@ function openHelp(keep){
        <li>Kolejną rundę rozpoczyna gracz, który poprzednio grał jako <b>drugi</b>.</li>
      </ul>
      <div class="hmex"><b>Przykład z 2. rundy — jak przesuwają się żetony:</b><div class="hmbrd4">${[[0,0,2,1,0,'Przejęcie','d','↓'],[1,1,1,1,1,'Remis = zostaje','s','='],[3,1,2,-1,0,'Z neutralnego','d','↓'],[4,2,0,0,1,'Strata','u','↑']].map(([i,r,y,fr,to,lbl,ac,ar])=>`<div class="hmbc ${to===0?'me':'ai'}"><span class="hmbl">${lbl}</span><div class="hmbk t">${Array(r).fill('<span class="hmbkc" style="'+IMD(i)+'"></span>').join('')}</div><div class="hmbs">${to===1?`<div class="hmbt" style="background:#c0392b"><span style="background-image:url(${SYM[i]})"></span></div>`:fr===1?`<div class="hmbt gh"><span style="background-image:url(${SYM[i]})"></span></div>`:''}</div><div class="hmbg" style="${IM(i)}"><span class="hmba ${ac}">${ar}</span></div><div class="hmbs">${to===0?`<div class="hmbt" style="background:#2f6fb0"><span style="background-image:url(${SYM[i]})"></span></div>`:fr===0?`<div class="hmbt gh"><span style="background-image:url(${SYM[i]})"></span></div>`:''}</div><div class="hmbk b">${Array(y).fill('<span class="hmbkc" style="'+IMD(i)+'"></span>').join('')}</div></div>`).join('')}</div><div class="hmexr"><span class="hmtag m">↓ przechodzi do Ciebie</span><span class="hmtag r">↑ przechodzi do Rywala</span><span><b>=</b> remis utrzymuje starego właściciela (wyszarzony żeton = stara pozycja).</span></div></div>
-     <div class="hmhi"><b>Zegar (3:00 + 5 s) i tryby:</b> Zegar można włączyć/wyłączyć w menu i lobby (każdy ruch dodaje <b>+5 s</b>, a koniec czasu oznacza przegraną). W <b>1 vs 1 Online</b> po zerwaniu sieci gra pauzuje na <b>40 s</b> na powrót, a po meczu możesz przewijać pełną <b>powtórkę ruchów</b>.</div>`
+     <div class="hmhi"><b>Zegar (3:00 + 5 s) i tryby:</b> Zegar można włączyć/wyłączyć w menu i lobby (każdy ruch dodaje <b>+5 s</b>, a koniec czasu oznacza przegraną). W <b>1 vs 1 Online</b> po zerwaniu sieci gra pauzuje na <b>60 s</b> na powrót, a po meczu możesz przewijać pełną <b>powtórkę ruchów</b>.</div>`
   ];
   m.innerHTML=defs+`<div class="hmbox"><div class="hmhead"><b>Jak grać w 7 Niebo?</b><button class="hmclose" onclick="closeHelp()" title="Zamknij (Esc)">&#10005;</button></div><div class="hmtabs">${tabs.map((t,i)=>`<button class="${HTAB===i?'on':''}" onclick="helpTab(${i})">${t}</button>`).join('')}</div><div class="hmbody">${secs[HTAB]}</div></div>`;
 }
