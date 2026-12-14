@@ -611,8 +611,9 @@ function netLeave(msg){
   netClose();
   if(wasIn){S.round=0;S.level=0;NET.alert=msg||'Rywal opu\u015bci\u0142 sesj\u0119 online.';showStart()}
 }
-addEventListener('beforeunload',()=>{if(NET.inGame)netSend({t:'bye'})});
-addEventListener('pagehide',()=>{if(NET.inGame)netSend({t:'bye'})});
+const _onUnload=()=>{if(!NET.inGame)return;if(NET.role==='guest'&&NET.room)saveGuestRoom(NET.room);else netSend({t:'bye'})};
+addEventListener('beforeunload',_onUnload);
+addEventListener('pagehide',_onUnload);
 function netState(){
   return{t:'state',round:S.round,mk:S.mk,pl:S.pl,hand:[Array(S.hand[0].length).fill(0),S.hand[1]],sec:[Array(S.sec[0].length).fill(0),S.sec[1]],disc:[Array(S.disc[0].length).fill(0),S.disc[1]],used:S.used,deckLen:S.deck.length,boxed:S.boxed,lastR:S.lastR,lastP:S.lastP,cur:S.cur,starter:S.starter,ui:S.ui,end:S.end,over:S.over,sc:S.sc,fin:S.fin,msg:S.msg,log:S.log,level:3,dealing:S.dealing||0,pend:S.pend||0,rematch:NET.rematch,snaps:(S.end&&S.over!==null)?S.snaps:null,tmOn:!!S.tmOn,clk:clkNow(),names:NET.names,bo:S.bo||1,score:S.score||[0,0],gameNo:S.gameNo||1,seriesOver:S.seriesOver===undefined?null:S.seriesOver};
 }
