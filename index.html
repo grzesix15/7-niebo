@@ -604,7 +604,7 @@ function netBindConn(c){
   c.on('close',()=>{if(c===NET.conn&&NET.inGame)netLost()});
   c.on('error',()=>{if(c===NET.conn&&NET.inGame)netLost()});
 }
-function netClose(){netStopTimers();NET.inGame=false;try{if(NET.conn)NET.conn.close();if(NET.peer)NET.peer.destroy()}catch(e){}NET.peer=null;NET.conn=null;NET.role=null;NET.room='';NET.status='';NET.myIdx=0;NET.lobby=false;NET.rematch=[false,false]}
+function netClose(){clearHostState();clearGuestRoom();netStopTimers();NET.inGame=false;try{if(NET.conn)NET.conn.close();if(NET.peer)NET.peer.destroy()}catch(e){}NET.peer=null;NET.conn=null;NET.role=null;NET.room='';NET.status='';NET.myIdx=0;NET.lobby=false;NET.rematch=[false,false]}
 function netSend(msg){if(NET.conn&&NET.conn.open)try{NET.conn.send(msg)}catch(e){}}
 function netLeave(msg){
   const wasIn=NET.inGame;
@@ -645,7 +645,12 @@ function netRematch(){
   if(NET.rematch[0]&&NET.rematch[1]){NET.rematch=[false,false];newGame();netSync()}
   else{render();netSync()}
 }
-function netHost(){
+function saveGuestRoom(r){try{localStorage.setItem('sn_last_room',JSON.stringify({room:String(r),ts:Date.now()}))}catch(e){}}
+let _gjT=null,_gjActive=false;function stopGuestAutoJoin(){if(_gjT){clearTimeout(_gjT);_gjT=null}}function netAutoJoin(room,attempt){attempt=attempt||1;stopGuestAutoJoin();if(typeof clearHostState==='function')clearHostState();LV=3;if(attempt===1)showLobby(room);_gjActive=true;try{netJoin(room)}finally{_gjActive=false}var st=document.getElementById('lob-st');if(st)st.textContent='Powr\u00f3t do pokoju '+room+'... (pr\u00f3ba '+attempt+'/15)';_gjT=setTimeout(function(){if(NET.inGame){stopGuestAutoJoin();return}if(attempt>=15){clearGuestRoom();var s2=document.getElementById('lob-st');if(s2)s2.textContent='Pok\u00f3j ju\u017c nie istnieje. Mo\u017cesz wr\u00f3ci\u0107 do menu.';return}if(NET.lobby)netAutoJoin(room,attempt+1)},3000);}
+function clearGuestRoom(){if(_gjActive)return;stopGuestAutoJoin();try{localStorage.removeItem('sn_last_room')}catch(e){}}
+function saveHostState(){if(NET.role!=='host'||!NET.inGame||!NET.room)return;try{localStorage.setItem('sn_host_state',JSON.stringify({room:NET.room,names:NET.names,S:{...S,clk:clkNow(),clkTs:Date.now(),fx:null,fly:null},ts:Date.now()}))}catch(e){}}
+function clearHostState(){try{localStorage.removeItem('sn_host_state')}catch(e){}}
+function netHost(){if(typeof clearGuestRoom==='function')clearGuestRoom();
   if(typeof Peer==='undefined'){NET.status='Brak biblioteki PeerJS (sprawd\u017a po\u0142\u0105czenie z internetem).';return showLobby()}
   netClose();NET.alert='';NET.lobby=true;NET.role='host';NET.myIdx=0;
   NET.room=String(1000+Math.floor(Math.random()*9000));
@@ -665,7 +670,7 @@ function netHost(){
   });
   NET.peer.on('error',e=>{if(NET.inGame)netLost();else{NET.status='B\u0142\u0105d po\u0142\u0105czenia: '+(e.type||e.message);showLobby()}});
 }
-function netJoin(code){
+function netJoin(code){if(typeof clearHostState==='function')clearHostState();
   code=(code||'').replace(/\D/g,'').slice(0,4);
   if(code.length<4){NET.status='Wpisz 4-cyfrowy kod pokoju.';return showLobby()}
   if(typeof Peer==='undefined'){NET.status='Brak biblioteki PeerJS (sprawd\u017a po\u0142\u0105czenie z internetem).';return showLobby()}
@@ -693,7 +698,7 @@ function netOnData(m){
       }
       return;
     }
-    if(m.t==='state'){
+    if(m.t==='state'){if(location.search)try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}if(NET.role==='guest'&&NET.room&&typeof saveGuestRoom==='function')saveGuestRoom(NET.room);
       const prevH1=(S.hand&&S.hand[1])?S.hand[1].length:0,prevH0=(S.hand&&S.hand[0])?S.hand[0].length:0;
       const prevCur=S.cur,prevUi=S.ui?S.ui.m:null;
       S.round=m.round;S.mk=m.mk;S.pl=m.pl;S.hand=m.hand;S.sec=m.sec;S.disc=m.disc;S.used=m.used;
@@ -1185,7 +1190,7 @@ function openHelp(keep){
   m.innerHTML=defs+`<div class="hmbox"><div class="hmhead"><b>Jak grać w 7 Niebo?</b><button class="hmclose" onclick="closeHelp()" title="Zamknij (Esc)">&#10005;</button></div><div class="hmtabs">${tabs.map((t,i)=>`<button class="${HTAB===i?'on':''}" onclick="helpTab(${i})">${t}</button>`).join('')}</div><div class="hmbody">${secs[HTAB]}</div></div>`;
 }
 addEventListener('keydown',e=>{if(e.key==='Escape')closeHelp()});
-const _rm=(new URLSearchParams(location.search).get('room')||'').replace(/\D/g,'').slice(0,4);let _lr=null;try{const d=JSON.parse(localStorage.getItem('sn_last_room')||'null');if(d&&d.room&&Date.now()-d.ts<65000)_lr=String(d.room).replace(/\D/g,'').slice(0,4);else clearGuestRoom()}catch(e){}let _hd=null;try{const h=JSON.parse(localStorage.getItem('sn_host_state')||'null');if(h&&h.room&&h.S&&Date.now()-h.ts<65000)_hd=h;else clearHostState()}catch(e){}if(_hd&&(!_rm||_rm===_hd.room)){netResumeHost(_hd)}else if(_rm){LV=3;showLobby(_rm)}else if(_lr&&_lr.length===4){LV=3;netJoin(_lr)}else showStart();
+const _rm=(new URLSearchParams(location.search).get('room')||'').replace(/\D/g,'').slice(0,4);let _lr=null;try{const d=JSON.parse(localStorage.getItem('sn_last_room')||'null');if(d&&d.room&&Date.now()-d.ts<65000)_lr=String(d.room).replace(/\D/g,'').slice(0,4);else clearGuestRoom()}catch(e){}let _hd=null;try{const h=JSON.parse(localStorage.getItem('sn_host_state')||'null');if(h&&h.room&&h.S&&Date.now()-h.ts<65000)_hd=h;else clearHostState()}catch(e){}if(_hd&&(!_rm||_rm===_hd.room)){netResumeHost(_hd)}else if(_rm){LV=3;showLobby(_rm)}else if(_lr&&_lr.length===4){netAutoJoin(_lr)}else showStart();
 
 let PENDING_LVL=null;
 function closeLvlNotice(){const el=document.getElementById('lvlNoticeOv');if(el)el.remove()}
