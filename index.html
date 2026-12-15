@@ -117,9 +117,9 @@ button small{display:block;font-size:11px;opacity:.8}
 .ab:hover:not(.used):not(:disabled){transform:translateY(-2px) scale(1.05);box-shadow:none;border-color:#ffd23c}
 .ab.used{background:#222831!important;filter:grayscale(1);opacity:.4;border-color:var(--line)}
 .c,.god,.mc,.sc{transition:transform .18s ease}
-.c::after,.god::after,.mc::after,.sc::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);background-size:260% 100%;background-position:160% 0}
-.c:hover::after,.god:hover::after,.mc:hover::after,.sc:hover::after{opacity:1;animation:glint .8s ease-out}
-@keyframes glint{from{background-position:160% 0}to{background-position:-60% 0}}
+.c,.god,.mc,.sc{isolation:isolate}.c::after,.god::after,.mc::after,.sc::after{content:'';position:absolute;top:-10%;bottom:-10%;left:-95%;width:42%;border-radius:0;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.6) 50%,transparent 100%);transform:translate3d(0,0,0) skewX(-20deg);will-change:transform,opacity}
+.c:hover::after,.god:hover::after,.mc:hover::after,.sc:hover::after{animation:glint .8s ease-out forwards}
+@keyframes glint{0%{opacity:0;transform:translate3d(0,0,0) skewX(-20deg)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translate3d(520%,0,0) skewX(-20deg)}}
 .c:hover{transform:translateY(-6px) scale(1.1);z-index:5}.c.sel:hover{transform:translateY(-9px) scale(1.1)}
 .god:hover{transform:scale(1.05);z-index:4}.mc:hover{transform:scale(1.1);z-index:30!important}.sc:hover{transform:scale(1.1)}
 @media(max-width:700px){.dock{flex-direction:column}.dock .btns{grid-template-columns:repeat(4,1fr);width:100%}}
@@ -195,7 +195,7 @@ button small{display:block;font-size:11px;opacity:.8}
 .offer .row{justify-content:center;gap:16px;margin:2px 0 0}
 .pair .c:hover{transform:none;z-index:auto}
 .pair:hover .c{transform:translateY(-6px) scale(1.08);z-index:5}
-.pair:hover .c::after{opacity:1;animation:glint .8s ease-out}
+.pair:hover .c::after{animation:glint .8s ease-out forwards}
 
 .hg{position:relative}
 .tdot{position:absolute;width:11px;height:11px;border-radius:50%;animation:blink 1s infinite}
@@ -444,6 +444,81 @@ img.typhoon-mark{width:100%;height:100%;border-radius:50%;object-fit:cover;displ
 .bdot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);background:transparent;display:inline-block}
 .bdot.on{background:#ffd23c;border-color:#ffd23c;box-shadow:0 0 6px rgba(255,210,60,.65)}
 .bobadge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid rgba(255,210,60,.55);background:rgba(255,210,60,.12);color:var(--fg)}
+
+/* MOBILE: CORE */
+@media (hover: none){
+  .c:hover,.god:hover,.mc:hover,.sc:hover{transform:none}
+  .c.sel:hover{transform:translateY(-10px)}
+}
+@media (max-width: 760px){
+  html,body{min-height:100dvh;-webkit-tap-highlight-color:transparent}
+  #app{padding:8px 6px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+  .top{margin-bottom:4px;font-size:12px}
+  .start{min-height:calc(100dvh - 44px);gap:16px;padding:6px 0}
+  .stt{font-size:26px;padding:10px 24px;border-radius:16px}
+  .stsec{width:100%}
+  .stlv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:360px}
+  .lvt{width:100%;padding:14px 8px;gap:8px;box-sizing:border-box}
+  .lvt:nth-child(3):last-child{grid-column:1 / -1;max-width:180px;justify-self:center}
+  .lvi{width:72px;height:72px}
+  .lvt b{font-size:16px}
+  .lobby{padding:16px 12px;gap:10px;box-sizing:border-box}
+  .hmbox{max-height:90dvh;border-radius:14px}
+  .hmtabs{padding:8px 10px;gap:4px}
+  .hmtabs button{padding:5px 8px;font-size:11px}
+  .hmbody{padding:12px;font-size:13px}
+  .hmcards{grid-template-columns:repeat(4,1fr)}
+  .hmbrd4{grid-template-columns:repeat(2,1fr)}
+  .rpbar{flex-wrap:wrap;justify-content:center;margin-left:0;width:100%}
+  .rptrack{margin-left:0;max-width:100%;justify-content:center}
+
+  /* MOBILE: BOARD */
+  .rivalrow{padding:0 0 6px;gap:8px;flex-wrap:wrap;justify-content:space-between}
+  .rh{gap:2px}
+  .rh .dl{font-size:11px}
+  .fan{height:52px}
+  .fc{width:34px;height:50px;border-radius:5px}
+  .fc svg{width:18px;height:18px}
+  .rbtns{grid-template-columns:repeat(4,34px);gap:4px}
+  .rbtns .ab{width:34px;height:34px;padding:1px;border-radius:7px}
+  .rpans{height:auto;gap:4px}
+  .rp{padding:2px 5px 3px}
+  .rp .sc{width:22px;height:32px}
+  .table{flex-direction:column;gap:6px}
+  .deckcol{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;gap:10px;width:100%}
+  .rnd{margin-bottom:0;font-size:11px;padding:2px 8px}
+  .deck{width:46px;height:64px}
+  .dc{width:40px;height:58px;border-radius:6px}
+  .dc svg{width:22px;height:22px}
+  .deckcol .ip.box{margin-top:0;padding:3px 6px}
+  .deckcol .ip.box .sc{width:24px;height:34px}
+  .board{gap:3px;width:100%}
+  .col{padding:2px 1px;border-width:1.5px;border-radius:7px}
+  .tok{width:24px;height:24px}
+  .slot{height:28px}
+  .mc{left:1px;right:1px;height:32px;border-radius:4px}
+  .infocol{flex:0 0 auto;flex-direction:row;justify-content:center;gap:8px;width:100%}
+  .ip{padding:4px 6px;border-radius:8px}
+  .ipt{font-size:10px;margin-bottom:3px}
+  .sc{width:34px;height:48px;border-width:2px;border-radius:5px}
+  .info{margin:6px 0;padding:6px 8px;font-size:12px}
+  .offer{padding:6px;margin:4px 0 6px}
+  .offer .row{gap:8px}
+  .pair{padding:4px;gap:4px}
+  .dock{flex-direction:column;gap:8px;padding-top:6px}
+  .dock>.dsp,.dock .dsp2{display:none}
+  .dock .dmid{width:100%;flex-direction:column;align-items:center;gap:6px}
+  .sortb{width:auto;flex-direction:row;padding:4px 10px;margin-top:0;font-size:11px}
+  .hg{width:100%}
+  .tdot.m{left:8px!important;top:4px!important}
+  .dock .hand{width:100%;gap:0;justify-content:center;padding:8px 4px 2px;box-sizing:border-box}
+  .dock .hand .c{width:clamp(46px,14.5vw,62px)!important;height:calc(clamp(46px,14.5vw,62px)*1.4)!important;margin-left:-6px;border-radius:7px}
+  .dock .hand .c:first-child{margin-left:0}
+  .dock .hand .c.sel{transform:translateY(-10px);z-index:10}
+  .dock .dtg,.dock .tg{width:100%}
+  .dock .btns{grid-template-columns:repeat(4,minmax(0,64px));justify-content:center;gap:8px;width:100%}
+  .dock .btns .ab{width:100%;aspect-ratio:1;padding:3px}
+}
 </style><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js">
 let PENDING_LVL=null;
 function closeLvlNotice(){const el=document.getElementById('lvlNoticeOv');if(el)el.remove()}
