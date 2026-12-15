@@ -473,51 +473,60 @@ img.typhoon-mark{width:100%;height:100%;border-radius:50%;object-fit:cover;displ
   .rptrack{margin-left:0;max-width:100%;justify-content:center}
 
   /* MOBILE: BOARD */
-  .rivalrow{padding:0 0 6px;gap:8px;flex-wrap:wrap;justify-content:space-between}
-  .rh{gap:2px}
-  .rh .dl{font-size:11px}
-  .fan{height:52px}
-  .fc{width:34px;height:50px;border-radius:5px}
-  .fc svg{width:18px;height:18px}
-  .rbtns{grid-template-columns:repeat(4,34px);gap:4px}
-  .rbtns .ab{width:34px;height:34px;padding:1px;border-radius:7px}
+  .rivalrow{padding:0 0 4px;gap:4px 8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+  .rivalrow .tg:last-child .stag{display:none}
+  .rh{gap:1px}
+  .rh .dl{font-size:10px}
+  .fan{height:38px}
+  .fc{width:26px;height:36px;border-radius:4px}
+  .fc svg{width:14px;height:14px}
+  .stag{font-size:9px;padding:1px 7px;margin-bottom:3px}
+  .clk{font-size:11px;padding:1px 6px;margin-bottom:3px}
+  .rbtns{grid-template-columns:repeat(4,30px);gap:3px}
+  .rbtns .ab{width:30px;height:30px;padding:1px;border-radius:6px}
   .rpans{height:auto;gap:4px}
-  .rp{padding:2px 5px 3px}
-  .rp .sc{width:22px;height:32px}
-  .table{flex-direction:column;gap:6px}
-  .deckcol{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;gap:10px;width:100%}
-  .rnd{margin-bottom:0;font-size:11px;padding:2px 8px}
-  .deck{width:46px;height:64px}
-  .dc{width:40px;height:58px;border-radius:6px}
-  .dc svg{width:22px;height:22px}
-  .deckcol .ip.box{margin-top:0;padding:3px 6px}
-  .deckcol .ip.box .sc{width:24px;height:34px}
-  .board{gap:3px;width:100%}
-  .col{padding:2px 1px;border-width:1.5px;border-radius:7px}
-  .tok{width:24px;height:24px}
-  .slot{height:28px}
-  .mc{left:1px;right:1px;height:32px;border-radius:4px}
-  .infocol{flex:0 0 auto;flex-direction:row;justify-content:center;gap:8px;width:100%}
-  .ip{padding:4px 6px;border-radius:8px}
-  .ipt{font-size:10px;margin-bottom:3px}
-  .sc{width:34px;height:48px;border-width:2px;border-radius:5px}
-  .info{margin:6px 0;padding:6px 8px;font-size:12px}
-  .offer{padding:6px;margin:4px 0 6px}
-  .offer .row{gap:8px}
-  .pair{padding:4px;gap:4px}
-  .dock{flex-direction:column;gap:8px;padding-top:6px}
+  .rp{padding:2px 4px}
+  .rp .ipt{font-size:8px;margin-bottom:1px}
+  .rp .sc{width:18px;height:26px}
+  .table{flex-direction:column;gap:4px}
+  .deckcol{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;gap:8px;width:100%}
+  .rnd{margin-bottom:0;font-size:10px;padding:2px 7px}
+  .deck{width:36px;height:50px}
+  .dc{width:32px;height:46px;border-radius:5px}
+  .dc svg{width:18px;height:18px}
+  .deckcol .dl{font-size:11px}
+  .deckcol .ip.box{margin-top:0;padding:2px 5px}
+  .deckcol .ip.box .ipt{font-size:8px;margin-bottom:1px}
+  .deckcol .ip.box .sc{width:20px;height:28px}
+  .board{gap:2px;width:100%}
+  .col{padding:2px 1px;border-width:1.5px;border-radius:6px}
+  .stk:empty{height:8px!important}
+  .slot{height:24px}
+  .slot:empty{height:6px!important}
+  .tok{width:22px;height:22px}
+  .mc{left:1px;right:1px;height:28px;border-radius:4px}
+  .infocol{flex:0 0 auto;flex-direction:row;justify-content:center;gap:6px;width:100%}
+  .ip{padding:2px 5px;border-radius:7px}
+  .ipt{font-size:9px;margin-bottom:2px}
+  .sc{width:24px;height:34px;border-width:1.5px;border-radius:4px}
+  .info{margin:4px 0;padding:5px 8px;font-size:11px;min-height:16px}
+  .offer{padding:5px;margin:3px 0 5px}
+  .offer .row{gap:6px}
+  .pair{padding:3px;gap:3px}
+  .dock{flex-direction:column;gap:5px;padding-top:4px}
   .dock>.dsp,.dock .dsp2{display:none}
-  .dock .dmid{width:100%;flex-direction:column;align-items:center;gap:6px}
-  .sortb{width:auto;flex-direction:row;padding:4px 10px;margin-top:0;font-size:11px}
-  .hg{width:100%}
-  .tdot.m{left:8px!important;top:4px!important}
-  .dock .hand{width:100%;gap:0;justify-content:center;padding:8px 4px 2px;box-sizing:border-box}
-  .dock .hand .c{width:clamp(46px,14.5vw,62px)!important;height:calc(clamp(46px,14.5vw,62px)*1.4)!important;margin-left:-6px;border-radius:7px}
+  .dock .dmid{width:100%;flex-direction:row;align-items:center;justify-content:center;gap:6px}
+  .sortb{width:auto;flex-direction:column;padding:4px 6px;margin-top:0;font-size:9px;gap:1px}
+  .sortb svg{width:16px;height:16px}
+  .hg{flex:1;min-width:0}
+  .tdot.m{left:4px!important;top:2px!important}
+  .dock .hand{width:100%;gap:0;justify-content:center;padding:6px 2px 2px;box-sizing:border-box}
+  .dock .hand .c{width:clamp(42px,13.5vw,56px)!important;height:calc(clamp(42px,13.5vw,56px)*1.4)!important;margin-left:-8px;border-radius:6px}
   .dock .hand .c:first-child{margin-left:0}
-  .dock .hand .c.sel{transform:translateY(-10px);z-index:10}
+  .dock .hand .c.sel{transform:translateY(-9px);z-index:10}
   .dock .dtg,.dock .tg{width:100%}
-  .dock .btns{grid-template-columns:repeat(4,minmax(0,64px));justify-content:center;gap:8px;width:100%}
-  .dock .btns .ab{width:100%;aspect-ratio:1;padding:3px}
+  .dock .btns{grid-template-columns:repeat(4,minmax(0,56px));justify-content:center;gap:6px;width:100%}
+  .dock .btns .ab{width:100%;aspect-ratio:1;padding:2px}
 }
 </style><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js">
 let PENDING_LVL=null;
