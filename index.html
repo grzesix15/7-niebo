@@ -750,8 +750,31 @@ function netHost(){if(typeof clearGuestRoom==='function')clearGuestRoom();
     });
     netBindConn(c);
   });
-  NET.peer.on('error',e=>{if(NET.inGame)netLost();else{NET.status='B\u0142\u0105d po\u0142\u0105czenia: '+(e.type||e.message);showLobby()}});
+  NET.peer.on('disconnected',()=>{
+    if(!NET.peer||NET.peer.destroyed)return;
+    if(NET.lobby&&!NET.inGame){
+      NET.status='Wznawianie pokoju\u2026';showLobby();
+      setTimeout(()=>{if(NET.peer&&!NET.peer.destroyed&&NET.peer.disconnected)try{NET.peer.reconnect()}catch(e){}},1200);
+    }
+  });
+  NET.peer.on('error',e=>{
+    if(NET.inGame){netLost();return}
+    const t=(e&&e.type)||'';
+    if(NET.lobby&&(t==='network'||t==='socket-error'||t==='server-error'||t==='disconnected')){
+      NET.status='Wznawianie po\u0142\u0105czenia po powrocie\u2026';showLobby();
+      setTimeout(()=>{if(NET.peer&&!NET.peer.destroyed&&NET.peer.disconnected)try{NET.peer.reconnect()}catch(ex){}},1500);
+      return;
+    }
+    NET.status='B\u0142\u0105d po\u0142\u0105czenia: '+(t||e.message);showLobby();
+  });
 }
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState!=='visible')return;
+  if(NET.lobby&&NET.role==='host'&&NET.peer&&!NET.peer.destroyed&&NET.peer.disconnected){
+    NET.status='Oczekiwanie na rywala\u2026 Podaj kod lub link.';showLobby();
+    try{NET.peer.reconnect()}catch(e){}
+  }
+});
 function netJoin(code){if(typeof clearHostState==='function')clearHostState();
   code=(code||'').replace(/\D/g,'').slice(0,4);
   if(code.length<4){NET.status='Wpisz 4-cyfrowy kod pokoju.';return showLobby()}
