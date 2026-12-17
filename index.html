@@ -527,6 +527,10 @@ img.typhoon-mark{width:100%;height:100%;border-radius:50%;object-fit:cover;displ
   .dock .btns{grid-template-columns:repeat(4,minmax(0,52px));justify-content:center;gap:6px;width:100%}
   .dock .btns .ab{width:100%;aspect-ratio:1;padding:2px}
 }
+/* MOBILE: NO-DEAL-SCROLL */
+@media (max-width:760px){
+  html,body{overflow:hidden!important;overflow:clip!important;max-width:100vw!important;height:100dvh!important;overscroll-behavior:none}
+}
 </style><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js">
 let PENDING_LVL=null;
 function closeLvlNotice(){const el=document.getElementById('lvlNoticeOv');if(el)el.remove()}
